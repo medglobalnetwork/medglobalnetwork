@@ -5,8 +5,7 @@ import Link from "next/link";
 import {
   Menu,
   X,
-  Home,
-  Sparkles,
+  Layers,
   Users,
   ShieldCheck,
   Smartphone,
@@ -190,7 +189,7 @@ export function LandingHeader({ onOpenAuth }: LandingHeaderProps) {
               onClick={() => scrollToSection("features")}
               className="w-full text-left py-2.5 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-2.5"
             >
-              <Sparkles className="size-4 text-[#0c2b4e] dark:text-[#58a6ff]" />
+              <Layers className="size-4 text-[#0c2b4e] dark:text-[#58a6ff]" />
               <span>Features</span>
             </button>
             <button

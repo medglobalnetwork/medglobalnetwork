@@ -77,8 +77,6 @@ export function MarketplaceHeroBanners({
 
       {/* Background Decorative Medical Geometry */}
       <div className="absolute inset-0 pointer-events-none opacity-10">
-        <div className="absolute -right-16 -top-16 w-80 h-80 rounded-full bg-white/20 blur-3xl" />
-        <div className="absolute right-1/3 bottom-0 w-64 h-64 rounded-full bg-[#388bfd]/30 blur-2xl" />
         <svg
           className="absolute right-6 top-1/2 -translate-y-1/2 w-96 h-96 text-white/5"
           viewBox="0 0 200 200"

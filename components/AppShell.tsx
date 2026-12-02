@@ -47,7 +47,7 @@ export function AppShell({ children }: AppShellProps) {
 
   // Initialize native mobile features (Status bar color, hardware back button, native splash)
   useEffect(() => {
-    initNativeApp(() => router.back());
+    return initNativeApp(() => router.back());
   }, [router]);
 
   // Register this device for native push (FCM). Android only prompts once,

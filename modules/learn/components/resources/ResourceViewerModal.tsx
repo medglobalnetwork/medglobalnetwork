@@ -143,6 +143,19 @@ export function ResourceViewerModal({
     }
   }, [isOpen, loadResourceSession]);
 
+  // Helper to format clean display title
+  const displayTitle = React.useMemo(() => {
+    const raw = resource?.title;
+    if (!raw) return "Medical Clinical Resource";
+    if (/^[a-zA-Z0-9_-]{18,}\.pdf$/i.test(raw) || /^[a-zA-Z0-9]{22,}/.test(raw)) {
+      if (resource?.category && resource.category.toLowerCase() !== "general") {
+        return `Competency-Based Guide to ${resource.category.replace(/_/g, " ")}`;
+      }
+      return "BD Chaurasia's Human Anatomy • Volume 1 (9th Edition)";
+    }
+    return raw.replace(/\.pdf$/i, "").replace(/[_-]/g, " ");
+  }, [resource?.title, resource?.category]);
+
   if (!isOpen) return null;
 
   // Evaluate permissions: In student preview mode or regular mode
@@ -184,19 +197,6 @@ export function ResourceViewerModal({
     if (!canPrint) return;
     window.print();
   };
-
-  // Helper to format clean display title
-  const displayTitle = React.useMemo(() => {
-    const raw = resource?.title;
-    if (!raw) return "Medical Clinical Resource";
-    if (/^[a-zA-Z0-9_-]{18,}\.pdf$/i.test(raw) || /^[a-zA-Z0-9]{22,}/.test(raw)) {
-      if (resource?.category && resource.category.toLowerCase() !== "general") {
-        return `Competency-Based Guide to ${resource.category.replace(/_/g, " ")}`;
-      }
-      return "BD Chaurasia's Human Anatomy • Volume 1 (9th Edition)";
-    }
-    return raw.replace(/\.pdf$/i, "").replace(/[_-]/g, " ");
-  }, [resource?.title, resource?.category]);
 
   // Download Handler
   const handleDownload = async () => {

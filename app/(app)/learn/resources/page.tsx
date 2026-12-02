@@ -306,9 +306,6 @@ export default function StudyLibraryPage() {
         {/* ── 2. FEATURED / CONTINUE READING HERO CARD ── */}
         {featuredResource && (
           <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-[#0f4c81] via-[#0d3b66] to-[#08203e] text-white p-6 sm:p-8 shadow-xl border border-white/10">
-            <div className="absolute top-0 right-0 -mt-12 -mr-12 size-64 bg-sky-400/10 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-1/3 -mb-12 size-48 bg-rose-500/10 rounded-full blur-2xl pointer-events-none" />
-
             <div className="relative z-10 flex flex-col md:flex-row items-center gap-6 sm:gap-8">
               {/* Left: Book Cover Miniature with Realistic Medical Styling */}
               <div className="shrink-0 w-40 sm:w-48 aspect-3/4 rounded-2xl shadow-2xl overflow-hidden border-2 border-white/20 bg-linear-to-b from-rose-700 to-rose-950 p-4 flex flex-col justify-between relative group">

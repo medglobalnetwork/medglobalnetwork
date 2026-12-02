@@ -3,20 +3,13 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 import {
-  Activity,
   ArrowRight,
-  Bone,
   Crown,
-  FlaskConical,
-  GraduationCap,
-  HeartPulse,
   Sparkles,
-  Stethoscope,
   Users,
   Check,
 } from "lucide-react";
 import { PeopleYouMayKnow } from "./PeopleYouMayKnow";
-import type { Community } from "../types";
 
 interface NetworkSidebarProps {
   currentUserId?: string;
@@ -26,7 +19,6 @@ export function NetworkSidebar({ currentUserId }: NetworkSidebarProps) {
   const router = useRouter();
   const [communities, setCommunities] = React.useState<any[]>([]);
   const [joinedSlugs, setJoinedSlugs] = React.useState<Set<string>>(new Set());
-  const [isLoading, setIsLoading] = React.useState(true);
 
   React.useEffect(() => {
     fetch("/api/network/communities", { credentials: "include" })
@@ -42,8 +34,7 @@ export function NetworkSidebar({ currentUserId }: NetworkSidebarProps) {
           setJoinedSlugs(joined);
         }
       })
-      .catch((err) => console.error("NetworkSidebar communities fetch error:", err))
-      .finally(() => setIsLoading(false));
+      .catch((err) => console.error("NetworkSidebar communities fetch error:", err));
   }, []);
 
   const handleJoinToggle = async (community: any) => {
@@ -97,7 +88,6 @@ export function NetworkSidebar({ currentUserId }: NetworkSidebarProps) {
             Explore Network <ArrowRight className="h-3 w-3" />
           </button>
         </div>
-        <div className="pointer-events-none absolute -right-6 -bottom-6 h-28 w-28 rounded-full bg-white/10 blur-xl" />
       </div>
 
       {/* 2. People You May Know */}
@@ -191,7 +181,6 @@ export function NetworkSidebar({ currentUserId }: NetworkSidebarProps) {
             Explore Pro Plans <ArrowRight className="h-3 w-3" />
           </button>
         </div>
-        <div className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-amber-400/10 blur-2xl" />
       </div>
     </aside>
   );

@@ -55,6 +55,7 @@ export function HeroSection({ onOpenAuth }: HeroSectionProps) {
           playsInline
           preload="auto"
           poster="/hero-video-poster.jpg"
+          suppressHydrationWarning
           className="w-full h-full object-cover object-center block"
         >
           <source src="/hero-video.mp4?v=2" type="video/mp4" />

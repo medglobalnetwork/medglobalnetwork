@@ -1,7 +1,7 @@
 // Med Global Network (MGN) Service Worker
 // Version: 2.0.0 (PWA & Offline Resilience + Push Notifications)
 
-const CACHE_NAME = "mgn-cache-v2";
+const CACHE_NAME = "mgn-cache-v4";
 const PRECACHE_ASSETS = [
   "/",
   "/manifest.json",
@@ -51,11 +51,17 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
 
-  // Bypass API routes, authentication endpoints, and dynamic Next.js image optimizer
+  // Bypass API routes, authentication endpoints, dynamic image optimizer, and Next.js RSC/router payloads
   if (
     url.pathname.startsWith("/api/") ||
     url.pathname.startsWith("/_next/image") ||
-    url.pathname.includes("/auth/")
+    url.pathname.startsWith("/_next/data/") ||
+    url.pathname.includes("/auth/") ||
+    url.searchParams.has("_rsc") ||
+    request.headers.has("rsc") ||
+    request.headers.has("next-router-prefetch") ||
+    request.headers.has("next-router-state-tree") ||
+    request.headers.has("next-url")
   ) {
     return;
   }
@@ -102,7 +108,7 @@ self.addEventListener("fetch", (event) => {
             }
             return networkResponse;
           })
-          .catch(() => cachedResponse);
+          .catch(() => cachedResponse || Response.error());
 
         return cachedResponse || fetchPromise;
       })
@@ -120,7 +126,7 @@ self.addEventListener("fetch", (event) => {
         }
         return networkResponse;
       })
-      .catch(() => caches.match(request))
+      .catch(async () => (await caches.match(request)) || Response.error())
   );
 });
 

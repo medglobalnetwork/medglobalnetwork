@@ -21,21 +21,6 @@ const navItems: NavItemConfig[] = [
   { id: "marketplace",   label: "Market",        icon8Id: "VksxHreSn4ck" },
 ];
 
-/* ── Dedicated 4-Tab Learn Navigation ── */
-interface LearnNavItem {
-  id: "dashboard" | "explore" | "mybox" | "askai";
-  label: string;
-  href?: string;
-  icon8Id?: string;
-}
-
-const learnNavItems: LearnNavItem[] = [
-  { id: "dashboard", label: "Dashboard", href: "/learn",         icon8Id: "sUJRwjfnGwbJ" },
-  { id: "explore",   label: "Explore",   href: "/learn/explore", icon8Id: "K6FkUVH0GtOD" },
-  { id: "mybox",     label: "My Box",    href: "/learn/my-box",  icon8Id: "dICWPexHhnSo" },
-  { id: "askai",     label: "Ask AI" },
-];
-
 /* ── Fallback Icons (filled = active, outline = inactive) ── */
 function BoxFallback({ active }: { active: boolean }) {
   return active ? (
@@ -159,6 +144,7 @@ export default function AppBottomNav({ onOpenAskAI }: { onOpenAskAI?: () => void
   const pathname = usePathname();
   const router = useRouter();
   const hidden = useScrollDirection();
+  const [isMoreOpen, setIsMoreOpen] = React.useState(false);
 
   const isLearnWorkspace = pathname?.startsWith("/learn");
   const isStudyMode = pathname?.startsWith("/learn/lesson/");
@@ -173,8 +159,6 @@ export default function AppBottomNav({ onOpenAskAI }: { onOpenAskAI?: () => void
       window.dispatchEvent(new CustomEvent("open-mgn-ask-ai"));
     }
   };
-
-  const [isMoreOpen, setIsMoreOpen] = React.useState(false);
 
   if (isLearnWorkspace) {
     // 5-tab Learn Navigation: Dashboard | Explore | My Learning | Practice | More

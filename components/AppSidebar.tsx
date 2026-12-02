@@ -137,9 +137,14 @@ export function AppSidebar({
   const router = useRouter();
   const { data: session } = authClient.useSession();
 
+  const [mounted, setMounted] = React.useState(false);
   const [isHovered, setIsHovered] = React.useState(false);
   const [isInstructor, setIsInstructor] = React.useState(false);
   const hoverTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   React.useEffect(() => {
     if (!session?.user?.id) {
@@ -267,7 +272,6 @@ export function AppSidebar({
 
         {/* Navigation List */}
         <div
-          data-lenis-prevent="true"
           className="flex-1 overflow-y-auto overscroll-contain custom-sidebar-scroll px-3 py-4 space-y-6"
         >
           {/* Learn Workspace Active Mode */}
@@ -466,7 +470,7 @@ export function AppSidebar({
             )}
           </Link>
 
-          {isExpanded && session?.user && (
+          {mounted && isExpanded && session?.user && (
             <div className="mt-2 pt-2 border-t border-[#f0efee] dark:border-[#21262d] flex items-center justify-between gap-2 px-1 animate-in fade-in duration-200">
               <Link
                 href={`/profile/${session.user.id}`}
@@ -488,7 +492,7 @@ export function AppSidebar({
             </div>
           )}
 
-          {!isExpanded && session?.user && (
+          {mounted && !isExpanded && session?.user && (
             <div className="mt-2 pt-2 border-t border-[#f0efee] dark:border-[#21262d] flex items-center justify-center">
               <Link
                 href={`/profile/${session.user.id}`}
@@ -543,7 +547,7 @@ export function AppSidebar({
             </div>
 
             {/* User Profile Card if logged in */}
-            {session?.user && (
+            {mounted && session?.user && (
               <div className="p-4 border-b border-[#f0efee] dark:border-[#21262d] bg-[#f8fafd] dark:bg-[#1c2128]">
                 <Link
                   href={`/profile/${session.user.id}`}
@@ -573,7 +577,6 @@ export function AppSidebar({
 
             {/* Scrollable Nav Items */}
             <div
-              data-lenis-prevent="true"
               className="flex-1 overflow-y-auto overscroll-contain custom-sidebar-scroll p-3 space-y-5"
             >
               {/* Learn Workspace Active Mode in Mobile Drawer */}
@@ -724,7 +727,7 @@ export function AppSidebar({
             <div className="p-3 border-t border-[#f0efee] dark:border-[#21262d] bg-[#faf9f8] dark:bg-[#161b22] space-y-1">
               <ThemeToggle collapsed={false} />
 
-              {isSuperAdminUser(session?.user) && (
+              {mounted && isSuperAdminUser(session?.user) && (
                 <Link
                   href="/admin"
                   onClick={onCloseMobileDrawer}

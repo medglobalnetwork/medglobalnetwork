@@ -68,10 +68,7 @@ export function StatsBanner() {
   return (
     <section className="py-12 sm:py-16 bg-white dark:bg-[#0b0f17] border-b border-slate-200/60 dark:border-slate-800">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="rounded-2xl bg-[#0c2b4e] text-white p-8 sm:p-10 lg:p-12 shadow-xl relative overflow-hidden">
-          {/* Subtle Glow */}
-          <div className="absolute top-0 right-0 size-72 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none" />
-
+        <div className="rounded-2xl bg-[#0c2b4e] text-white p-8 sm:p-10 lg:p-12 shadow-md border border-slate-800 relative overflow-hidden">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 relative z-10">
             {stats.map((s) => {
               const Icon = s.icon;
@@ -80,14 +77,17 @@ export function StatsBanner() {
                   key={s.id}
                   className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3.5 sm:gap-4 p-2"
                 >
-                  <div className="size-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-white shadow-2xs border border-white/15">
-                    <Icon className="size-6 stroke-[2]" />
+                  <div className="size-12 rounded-xl bg-white/10 flex items-center justify-center shrink-0 text-teal-400 shadow-2xs border border-white/15">
+                    <Icon className="size-6 stroke-[1.8]" />
                   </div>
                   <div>
-                    <div className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white">
+                    <div
+                      suppressHydrationWarning
+                      className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white font-heading"
+                    >
                       {s.value}
                     </div>
-                    <div className="text-xs sm:text-[13px] text-blue-100/80 font-medium leading-snug mt-1">
+                    <div className="text-xs sm:text-[13px] text-slate-300 font-medium leading-snug mt-1">
                       {s.label}
                     </div>
                   </div>

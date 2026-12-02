@@ -1,28 +1,51 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { OfflineScreen } from "@/components/OfflineScreen";
 import { PwaRegister } from "@/components/PwaRegister";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { VisitorTracker } from "@/modules/vis/components/VisitorTracker";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
+// Bespoke Studio Typography (Indian Type Foundry - 100% Non-Google Custom Fonts)
+const generalSans = localFont({
+  src: [
+    {
+      path: "../public/fonts/general-sans-600.woff2",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/general-sans-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-heading",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  fallback: ["Satoshi", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
   display: "swap",
 });
 
-const inter = Inter({
+const satoshi = localFont({
+  src: [
+    {
+      path: "../public/fonts/satoshi-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/satoshi-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "../public/fonts/satoshi-700.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  fallback: ["Plus Jakarta Sans", "-apple-system", "BlinkMacSystemFont", "Segoe UI", "sans-serif"],
   display: "swap",
 });
 
@@ -159,7 +182,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${inter.variable} ${plusJakartaSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${satoshi.variable} ${generalSans.variable} h-full antialiased`}
     >
       <head>
         <meta name="mobile-web-app-capable" content="yes" />
@@ -170,6 +193,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
         <JsonLd schema={[medicalOrganizationSchema, webSiteSchema, globalFaqSchema, howToVerificationSchema]} />
         <script
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var s=localStorage.getItem('mgn_theme');var t=s||'light';var d=t==='dark'||(t==='system'&&window.matchMedia('(prefers-color-scheme: dark)').matches);if(d){document.documentElement.classList.add('dark');document.documentElement.style.colorScheme='dark';}else{document.documentElement.classList.remove('dark');document.documentElement.style.colorScheme='light';}}catch(e){}})();`,
           }}
@@ -180,6 +204,7 @@ export default function RootLayout({
           <SmoothScroll />
           <OfflineScreen />
           <PwaRegister />
+          <VisitorTracker />
           {children}
         </ThemeProvider>
       </body>

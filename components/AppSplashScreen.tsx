@@ -31,18 +31,14 @@ export function AppSplashScreen() {
       }`}
     >
       <div className="flex flex-col items-center justify-center space-y-5 px-6">
-        {/* Pulsing MGN Logo with subtle glow on White Background */}
+        {/* MGN Logo on White Background */}
         <div className="relative flex items-center justify-center">
-          <div className="absolute -inset-6 rounded-full bg-[#0f4c81]/5 blur-2xl animate-pulse" />
-          
-          <div className="relative flex items-center justify-center">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.png"
-              alt="Med Global Network"
-              className="h-20 w-auto sm:h-24 object-contain drop-shadow-xs transition-transform duration-700 animate-pulse"
-            />
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt="Med Global Network"
+            className="h-20 w-auto sm:h-24 object-contain drop-shadow-xs transition-transform duration-700 animate-pulse"
+          />
         </div>
 
         {/* Brand Text */}
@@ -56,8 +52,8 @@ export function AppSplashScreen() {
         </div>
 
         {/* Sleek Medical Progress Bar */}
-        <div className="w-36 sm:w-44 h-1 bg-[#f0ede8] rounded-full overflow-hidden mt-3">
-          <div className="h-full bg-gradient-to-r from-[#0f4c81] via-[#16804d] to-[#0f4c81] rounded-full animate-indeterminate" />
+        <div className="w-36 sm:w-44 h-1 bg-slate-100 rounded-full overflow-hidden mt-3">
+          <div className="h-full bg-[#168B78] rounded-full animate-indeterminate" />
         </div>
       </div>
     </div>

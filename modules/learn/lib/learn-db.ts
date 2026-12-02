@@ -448,6 +448,17 @@ export async function ensureLearnExtensions(): Promise<void> {
   if (extensionsEnsured) return;
   try {
     const dbAny = database as any;
+
+    // Ensure columns exist on legacy or existing tables first
+    try {
+      await sql`ALTER TABLE courses ADD COLUMN IF NOT EXISTS discount_price numeric(10,2);`.execute(dbAny);
+      await sql`ALTER TABLE courses ADD COLUMN IF NOT EXISTS accreditation varchar(255);`.execute(dbAny);
+      await sql`ALTER TABLE courses ADD COLUMN IF NOT EXISTS subscription_tier varchar(64);`.execute(dbAny);
+      await sql`ALTER TABLE courses ADD COLUMN IF NOT EXISTS bundle_access boolean DEFAULT false;`.execute(dbAny);
+    } catch {
+      // Non-fatal if table not yet created
+    }
+
     // 0. Base Courses
     await dbAny.schema
       .createTable("courses")
@@ -863,56 +874,114 @@ export async function searchCourses(
       query = query.orderBy("c.enrollment_count", "desc").orderBy("c.created_at", "desc");
     }
 
-    const rawCourses = await query
-      .select([
-        "c.id",
-        "c.instructor_id",
-        "c.organization_id",
-        "c.title",
-        "c.slug",
-        "c.short_description",
-        "c.description",
-        "c.thumbnail",
-        "c.category",
-        "c.subcategory",
-        "c.profession",
-        "c.specialization",
-        "c.level",
-        "c.language",
-        "c.duration_minutes",
-        "c.price",
-        "c.discount_price",
-        "c.currency",
-        "c.is_free",
-        "c.certificate_enabled",
-        "c.accreditation",
-        "c.subscription_tier",
-        "c.bundle_access",
-        "c.status",
-        "c.enrollment_count",
-        "c.rating_avg",
-        "c.rating_count",
-        "c.published_at",
-        "c.created_at",
-        "c.updated_at",
-        "u.name as instructor_name",
-        "u.email as instructor_email",
-        "u.image as instructor_image",
-        "pp.profession as instructor_profession",
-        "pp.specialization as instructor_specialization",
-        "pp.designation as instructor_designation",
-        "pp.organization as instructor_organization",
-        "pp.identity_verified as instructor_identity_verified",
-        "pp.education_verified as instructor_education_verified",
-        "pp.registration_verified as instructor_registration_verified",
-      ])
-      .limit(pageSize)
-      .offset(offset)
-      .execute();
+    let rawCourses: any[] = [];
+    try {
+      rawCourses = await query
+        .select([
+          "c.id",
+          "c.instructor_id",
+          "c.organization_id",
+          "c.title",
+          "c.slug",
+          "c.short_description",
+          "c.description",
+          "c.thumbnail",
+          "c.category",
+          "c.subcategory",
+          "c.profession",
+          "c.specialization",
+          "c.level",
+          "c.language",
+          "c.duration_minutes",
+          "c.price",
+          "c.discount_price",
+          "c.currency",
+          "c.is_free",
+          "c.certificate_enabled",
+          "c.accreditation",
+          "c.subscription_tier",
+          "c.bundle_access",
+          "c.status",
+          "c.enrollment_count",
+          "c.rating_avg",
+          "c.rating_count",
+          "c.published_at",
+          "c.created_at",
+          "c.updated_at",
+          "u.name as instructor_name",
+          "u.email as instructor_email",
+          "u.image as instructor_image",
+          "pp.profession as instructor_profession",
+          "pp.specialization as instructor_specialization",
+          "pp.designation as instructor_designation",
+          "pp.organization as instructor_organization",
+          "pp.identity_verified as instructor_identity_verified",
+          "pp.education_verified as instructor_education_verified",
+          "pp.registration_verified as instructor_registration_verified",
+        ])
+        .limit(pageSize)
+        .offset(offset)
+        .execute();
+    } catch (queryErr: any) {
+      const isMissingColumn =
+        queryErr?.message?.includes("discount_price") ||
+        queryErr?.message?.includes("accreditation") ||
+        queryErr?.message?.includes("subscription_tier") ||
+        queryErr?.message?.includes("bundle_access") ||
+        queryErr?.message?.includes("does not exist") ||
+        queryErr?.message?.includes("column");
+
+      if (isMissingColumn) {
+        rawCourses = await query
+          .select([
+            "c.id",
+            "c.instructor_id",
+            "c.organization_id",
+            "c.title",
+            "c.slug",
+            "c.short_description",
+            "c.description",
+            "c.thumbnail",
+            "c.category",
+            "c.subcategory",
+            "c.profession",
+            "c.specialization",
+            "c.level",
+            "c.language",
+            "c.duration_minutes",
+            "c.price",
+            "c.currency",
+            "c.is_free",
+            "c.certificate_enabled",
+            "c.status",
+            "c.enrollment_count",
+            "c.rating_avg",
+            "c.rating_count",
+            "c.published_at",
+            "c.created_at",
+            "c.updated_at",
+            "u.name as instructor_name",
+            "u.email as instructor_email",
+            "u.image as instructor_image",
+            "pp.profession as instructor_profession",
+            "pp.specialization as instructor_specialization",
+            "pp.designation as instructor_designation",
+            "pp.organization as instructor_organization",
+            "pp.identity_verified as instructor_identity_verified",
+            "pp.education_verified as instructor_education_verified",
+            "pp.registration_verified as instructor_registration_verified",
+          ])
+          .limit(pageSize)
+          .offset(offset)
+          .execute();
+      } else {
+        throw queryErr;
+      }
+    }
 
     // If user is authenticated, check enrollments & bookmarks
-    let enrollmentMap = new Map<string, { progress: number }>();
-    let bookmarkSet = new Set<string>();
+    const enrollmentMap = new Map<string, { progress: number }>();
+    const bookmarkSet = new Set<string>();
 
     if (currentUserId && rawCourses.length > 0) {
       const courseIds = rawCourses.map((c) => c.id);
@@ -1192,7 +1261,7 @@ export async function getCourseCurriculum(
     .execute();
 
   // If user is logged in, fetch lesson progress
-  let progressMap = new Map<string, { completed: boolean; position: number }>();
+  const progressMap = new Map<string, { completed: boolean; position: number }>();
   if (currentUserId) {
     const progressList = await learnDb
       .selectFrom("lesson_progress")
@@ -1414,7 +1483,7 @@ export async function getQuizForStudent(
 
   const questionIds = questions.map((q) => q.id);
 
-  let optionsByQuestion = new Map<string, any[]>();
+  const optionsByQuestion = new Map<string, any[]>();
   if (questionIds.length > 0) {
     const rawOptions = await learnDb
       .selectFrom("quiz_options")

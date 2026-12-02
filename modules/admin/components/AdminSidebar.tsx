@@ -25,6 +25,7 @@ import {
   Megaphone,
   Bell,
   FileText,
+  Activity,
 } from "lucide-react";
 import { AdminIcon } from "./AdminIcon";
 import { signOutUser } from "@/lib/auth-client";
@@ -166,6 +167,11 @@ export function AdminSidebar({ badgeCounts = {}, isOpen, onClose }: AdminSidebar
     {
       title: "Governance & Intelligence",
       items: [
+        {
+          name: "Visitor Intelligence (VIS)",
+          href: "/admin/visitor-intelligence",
+          icon: Activity,
+        },
         {
           name: "Reports & Incidents",
           href: "/admin/reports",

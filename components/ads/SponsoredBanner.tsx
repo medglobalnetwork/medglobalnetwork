@@ -186,8 +186,6 @@ export function SponsoredBanner({
   // Display Mode 2: Rich Card Mode (Cover Banner on Left/Top + Structured Details)
   return (
     <div className={`relative overflow-hidden rounded-2xl border border-blue-200 dark:border-blue-900/60 bg-gradient-to-r from-[#0f4c81] via-[#145ca8] to-[#1e3a8a] text-white shadow-md p-4 sm:p-5 transition hover:shadow-lg ${className}`}>
-      <div className="absolute -right-10 -bottom-10 size-48 rounded-full bg-blue-400/20 blur-2xl pointer-events-none" />
-
       <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 max-w-xl">
           <div className="relative w-full sm:w-36 aspect-video sm:aspect-square rounded-xl overflow-hidden shrink-0 border border-white/20 shadow-sm bg-blue-950">

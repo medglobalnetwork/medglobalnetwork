@@ -26,7 +26,7 @@ export function LandingFooter({ onOpenAuth }: LandingFooterProps) {
                 alt="MGN Logo"
                 className="h-10 w-auto object-contain transition-transform group-hover:scale-105"
               />
-              <span className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+              <span className="text-2xl sm:text-3xl font-bold font-heading tracking-tight text-white">
                 MGN
               </span>
             </Link>
@@ -35,7 +35,7 @@ export function LandingFooter({ onOpenAuth }: LandingFooterProps) {
               India&apos;s authenticated ecosystem connecting verified doctors, healthcare professionals, hospital recruiters, medical students, and certified suppliers.
             </p>
 
-            <div className="flex items-center gap-2 text-xs text-emerald-400 font-semibold pt-1">
+            <div className="flex items-center gap-2 text-xs text-emerald-400 font-medium pt-1">
               <ShieldCheck className="size-4 shrink-0" />
               <span>NMC &amp; State Council Verified Healthcare Network</span>
             </div>
@@ -43,7 +43,7 @@ export function LandingFooter({ onOpenAuth }: LandingFooterProps) {
 
           {/* Col 1: Platform Modules */}
           <div className="lg:col-span-3 space-y-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-white">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-teal-300">
               Platform Modules
             </h4>
             <ul className="space-y-2 text-xs text-slate-300">

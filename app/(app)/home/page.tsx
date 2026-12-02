@@ -164,7 +164,6 @@ export default function HomePage() {
               RIGHT COLUMN: Profile Summary + People + Pro Card (Desktop Only)
               ================================================================= */}
           <div
-            data-lenis-prevent="true"
             className="hidden lg:block space-y-5 lg:col-span-4 sticky top-20 self-start max-h-[calc(100vh-5.5rem)] overflow-y-auto overscroll-contain pr-1 custom-sidebar-scroll"
           >
             {/* 1. AD PLACEHOLDER */}

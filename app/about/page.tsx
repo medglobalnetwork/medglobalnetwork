@@ -293,9 +293,6 @@ export default function AboutPage() {
 
       {/* 2. HERO SECTION */}
       <section className="relative overflow-hidden pt-10 sm:pt-16 pb-16 sm:pb-24">
-        {/* Background ambient medical circles */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-50/40 rounded-full blur-3xl -z-10 pointer-events-none" />
-
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Content */}

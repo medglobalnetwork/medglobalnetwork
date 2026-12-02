@@ -8,6 +8,8 @@ import { EmptyState } from "@/modules/network/components/EmptyState";
 import { CommunityCardSkeleton } from "@/modules/network/components/SkeletonLoader";
 import type { Community } from "@/modules/network/types";
 
+const SPECIALTIES = ["All", "Cardiology", "Physiotherapy", "Nursing", "Medical Students", "Clinical Research", "Sports Medicine", "Radiology", "Pediatrics"];
+
 export default function CommunitiesPage() {
   const router = useRouter();
   const { data: session, isPending } = authClient.useSession();
@@ -15,6 +17,7 @@ export default function CommunitiesPage() {
   const [loading, setLoading] = React.useState(true);
   const [search, setSearch] = React.useState("");
   const [activeFilter, setActiveFilter] = React.useState<"all" | "joined">("all");
+  const [selectedSpecialty, setSelectedSpecialty] = React.useState("All");
 
   React.useEffect(() => {
     if (!isPending && !session) router.replace("/");
@@ -35,9 +38,6 @@ export default function CommunitiesPage() {
   }, [session?.user, search, activeFilter]);
 
   if (isPending || !session) return <main className="min-h-dvh bg-[#f5f5f4]" />;
-
-  const SPECIALTIES = ["All", "Cardiology", "Physiotherapy", "Nursing", "Medical Students", "Clinical Research", "Sports Medicine", "Radiology", "Pediatrics"];
-  const [selectedSpecialty, setSelectedSpecialty] = React.useState("All");
 
   const displayed = selectedSpecialty === "All"
     ? communities

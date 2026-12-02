@@ -23,8 +23,11 @@ const PUSH_TOKEN_KEY = "mgn_push_token";
  * - Android hardware back button navigation
  * - Native splash screen sync
  */
-export const initNativeApp = (routerBack?: () => void) => {
-  if (!isNativePlatform()) return;
+export const initNativeApp = (routerBack?: () => void): (() => void) => {
+  if (!isNativePlatform()) return () => {};
+
+  let disposed = false;
+  let backListenerHandle: { remove: () => Promise<void> } | null = null;
 
   try {
     // 1. Status Bar Setup (Status bar notification area must not overlay web content)
@@ -42,10 +45,23 @@ export const initNativeApp = (routerBack?: () => void) => {
       } else {
         CapApp.exitApp();
       }
-    }).catch(() => {});
+    })
+      .then((handle) => {
+        if (disposed) {
+          handle.remove().catch(() => {});
+        } else {
+          backListenerHandle = handle;
+        }
+      })
+      .catch(() => {});
   } catch (err) {
     console.warn("Native mobile initialization warning:", err);
   }
+
+  return () => {
+    disposed = true;
+    backListenerHandle?.remove().catch(() => {});
+  };
 };
 
 /**

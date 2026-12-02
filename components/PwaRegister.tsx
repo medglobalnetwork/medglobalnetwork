@@ -9,14 +9,35 @@ export function PwaRegister() {
       return;
     }
 
+    // In local development, avoid stale HTML precaching issues
+    if (process.env.NODE_ENV === "development") {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        for (const registration of registrations) {
+          registration.unregister();
+        }
+      });
+      if ("caches" in window) {
+        caches.keys().then((keys) => {
+          for (const key of keys) {
+            caches.delete(key);
+          }
+        });
+      }
+      return;
+    }
+
+    let updateTimer: ReturnType<typeof setInterval> | undefined;
+    let disposed = false;
+
     const registerWorker = async () => {
       try {
         const registration = await navigator.serviceWorker.register("/sw.js", {
           scope: "/",
         });
+        if (disposed) return;
 
         // Check for updates periodically (every 60 mins)
-        setInterval(() => {
+        updateTimer = setInterval(() => {
           registration.update().catch(() => {});
         }, 60 * 60 * 1000);
 
@@ -41,8 +62,15 @@ export function PwaRegister() {
       registerWorker();
     } else {
       window.addEventListener("load", registerWorker);
-      return () => window.removeEventListener("load", registerWorker);
     }
+
+    return () => {
+      disposed = true;
+      window.removeEventListener("load", registerWorker);
+      if (updateTimer) {
+        clearInterval(updateTimer);
+      }
+    };
   }, []);
 
   // Clear app badge on window focus

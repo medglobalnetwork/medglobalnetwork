@@ -484,8 +484,6 @@ export default function IndividualCompletePage() {
               5. DOCUMENT SUBMISSION REMINDER (72-HOUR COUNTDOWN)
               ───────────────────────────────────────────── */}
           <div className="relative overflow-hidden rounded-3xl border border-teal-200 dark:border-teal-900/50 bg-gradient-to-br from-teal-50/70 via-white to-slate-50 dark:from-teal-950/30 dark:via-slate-900 dark:to-[#0b131e] p-6 sm:p-8 shadow-sm">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-teal-500/5 rounded-full blur-3xl -z-0 pointer-events-none" />
-
             <div className="relative z-10 space-y-6">
               {/* Header */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">

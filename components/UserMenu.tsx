@@ -53,11 +53,16 @@ export default function UserMenu() {
   const { data: session } = authClient.useSession();
   const { resolvedTheme, toggleTheme } = useTheme();
   const [open, setOpen] = React.useState(false);
+  const [mounted, setMounted] = React.useState(false);
   const [avatarUrl, setAvatarUrl] = React.useState<string>(DEFAULT_BLANK_AVATAR);
   const [memberId, setMemberId] = React.useState<string | null>(null);
   const [isFoundingMember, setIsFoundingMember] = React.useState(false);
   const [membershipTier, setMembershipTier] = React.useState<string | null>(null);
   const ref = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Sync avatar on mount and on custom avatar change
   React.useEffect(() => {
@@ -131,8 +136,11 @@ export default function UserMenu() {
             className="h-full w-full object-cover"
           />
         </div>
-        <span className="hidden sm:block text-xs font-bold text-[#171717] dark:text-[#f0f6fc] group-hover:text-[#0f4c81] dark:group-hover:text-[#388bfd] transition truncate max-w-[110px] lg:max-w-[140px] text-left">
-          {session?.user?.name || "My Account"}
+        <span
+          suppressHydrationWarning
+          className="hidden sm:block text-xs font-bold text-[#171717] dark:text-[#f0f6fc] group-hover:text-[#0f4c81] dark:group-hover:text-[#388bfd] transition truncate max-w-[110px] lg:max-w-[140px] text-left"
+        >
+          {mounted ? (session?.user?.name || "My Account") : "My Account"}
         </span>
         <ChevronDown
           className={`hidden sm:block size-3.5 text-[#8a8784] dark:text-[#8b949e] transition-transform duration-200 ${
